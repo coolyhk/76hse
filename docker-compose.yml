@@ -1,0 +1,63 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hk-property-pulse-backend
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Asia/Hong_Kong}
+      - DATABASE_URL=sqlite:////app/data/hk_property.db
+      - BACKEND_HOST=0.0.0.0
+      - BACKEND_PORT=8000
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost,http://localhost:3000,http://127.0.0.1:3000}
+      - SCHEDULER_ENABLED=${SCHEDULER_ENABLED:-true}
+      - SCHEDULE_CRON_HOUR=${SCHEDULE_CRON_HOUR:-8}
+      - SCHEDULE_CRON_MINUTE=${SCHEDULE_CRON_MINUTE:-30}
+      - TREND_UP_THRESHOLD_PCT=${TREND_UP_THRESHOLD_PCT:-1.5}
+      - TREND_DOWN_THRESHOLD_PCT=${TREND_DOWN_THRESHOLD_PCT:--1.5}
+      - PLAYWRIGHT_HEADLESS=true
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api/v1
+    container_name: hk-property-pulse-frontend
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Asia/Hong_Kong}
+      - NEXT_PUBLIC_API_BASE_URL=/api/v1
+      - INTERNAL_API_URL=http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: hk-property-pulse-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    env_file:
+      - ./deploy/.env.caddy
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  caddy_data:
+  caddy_config:

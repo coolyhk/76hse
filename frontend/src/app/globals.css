@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. 暖紙護眼 (Warm Paper — Low-Glare Warm Light, zero pure #FFFFFF) */
+:root,
+html[data-theme="paper"] {
+  color-scheme: light;
+  --bg-canvas: 242 237 228;      /* #F2EDE4 */
+  --bg-surface: 250 247 240;     /* #FAF7F0 */
+  --bg-inset: 240 234 224;       /* #F0EAE0 */
+  --bg-hover: 232 224 211;       /* #E8E0D3 */
+  --border-line: 226 219 208;    /* #E2DBD0 */
+  --border-strong: 208 199 184;  /* #D0C7B8 */
+  --text-ink: 38 35 32;          /* #262320 */
+  --text-muted: 102 95 87;       /* #665F57 */
+  --text-subtle: 138 129 119;    /* #8A8177 */
+  --accent-up: 21 128 61;        /* #15803D */
+  --accent-down: 185 28 28;      /* #B91C1C */
+  --accent-ask: 3 105 161;       /* #0369A1 */
+  --accent-warn: 180 83 9;       /* #B45309 */
+  --scroll-thumb: #CFC6B7;
+  --scroll-thumb-hover: #B8AE9E;
+}
+
+/* 2. 柔光暮色 (Twilight — Nord-Inspired Mid-Dark Slate) */
+html[data-theme="twilight"] {
+  color-scheme: dark;
+  --bg-canvas: 35 40 50;         /* #232832 */
+  --bg-surface: 46 52 64;        /* #2E3440 */
+  --bg-inset: 39 44 54;          /* #272C36 */
+  --bg-hover: 54 62 77;          /* #363E4D */
+  --border-line: 62 70 86;       /* #3E4656 */
+  --border-strong: 76 86 106;    /* #4C566A */
+  --text-ink: 236 239 244;       /* #ECEFF4 */
+  --text-muted: 154 165 184;     /* #9AA5B8 */
+  --text-subtle: 123 135 155;    /* #7B879B */
+  --accent-up: 74 222 128;       /* #4ADE80 */
+  --accent-down: 248 113 113;    /* #F87171 */
+  --accent-ask: 125 211 252;     /* #7DD3FC */
+  --accent-warn: 251 191 36;     /* #FBBF24 */
+  --scroll-thumb: #4C566A;
+  --scroll-thumb-hover: #5E6A82;
+}
+
+/* 3. 深邃暗黑 (Dark — Classic Deep Slate) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: 2 6 23;           /* #020617 */
+  --bg-surface: 15 23 42;        /* #0F172A */
+  --bg-inset: 10 16 31;          /* #0A101F */
+  --bg-hover: 30 41 59;          /* #1E293B */
+  --border-line: 30 41 59;       /* #1E293B */
+  --border-strong: 51 65 85;     /* #334155 */
+  --text-ink: 241 245 249;       /* #F1F5F9 */
+  --text-muted: 148 163 184;     /* #94A3B8 */
+  --text-subtle: 100 116 139;    /* #64748B */
+  --accent-up: 52 211 153;       /* #34D399 */
+  --accent-down: 251 113 133;    /* #FB7185 */
+  --accent-ask: 125 211 252;     /* #7DD3FC */
+  --accent-warn: 252 211 77;     /* #FCD34D */
+  --scroll-thumb: #334155;
+  --scroll-thumb-hover: #475569;
+}
+
+html,
+body {
+  background-color: rgb(var(--bg-canvas));
+  color: rgb(var(--text-ink));
+}
+
+body {
+  @apply antialiased selection:bg-emerald-500/30;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
